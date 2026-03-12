@@ -1,0 +1,176 @@
+---
+title: Core Features Guide
+description: Learn how to use ML Minasaat's main tools for brand positioning, website creation, content management, and visibility optimization.
+---
+
+## Overview
+
+ML Minasaat provides a complete toolkit for building and scaling your brand. You develop positioning stories, create high-conversion websites, generate on-brand content, and optimize for search visibility. This guide walks you through the core features with practical steps and examples.
+
+<Columns cols={3}>
+  <Card title="Positioning" icon="target" href="#positioning">
+    Craft a clear story that resonates.
+  </Card>
+  <Card title="Websites" icon="globe" href="#websites">
+    Build conversion-focused sites with apps.
+  </Card>
+  <Card title="Content Engine" icon="bot" href="#content">
+    Generate AI-powered on-brand content.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Review your brand guidelines before starting to ensure consistency across features.
+</Callout>
+
+## Develop Your Positioning Story
+
+Positioning defines your brand's core message. You create a repeatable story that builds trust.
+
+### Steps to Create Positioning
+
+<Steps>
+  <Step title="Define Audience" icon="users">
+    Identify your target users and pain points.
+
+    List key attributes in a config file:
+
+````json
+{
+  "audience": {
+    "primary": "lawyers",
+    "needs": ["trust", "bookings", "authority"]
+  }
+}
+````
+
+  </Step>
+  <Step title="Craft Message" icon="edit-3">
+    Write your unique value proposition.
+  </Step>
+  <Step title="Test Story" icon="check-circle">
+    Validate with A/B testing tools.
+  </Step>
+</Steps>
+
+## Build Conversion-Focused Websites
+
+You build premium websites with built-in apps, scheduling, and ERP features. Choose templates optimized for lawyers, doctors, or businesses.
+
+<Tabs>
+  <Tab title="Lawyers" icon="gavel">
+    Authority sites with consultation booking.
+
+    ```javascript
+    // Integrate booking form
+    const config = {
+      formId: 'lawyer-consult',
+      fields: ['name', 'caseType']
+    };
+    mlMinasaat.initBooking(config);
+    ```
+  </Tab>
+  <Tab title="Doctors" icon="activity">
+    Patient scheduling with reminders.
+
+    ```javascript
+    // Setup scheduling
+    const scheduler = {
+      services: ['consultation', 'followup'],
+      locations: ['clinic-a', 'clinic-b']
+    };
+    mlMinasaat.setupScheduler(scheduler);
+    ```
+  </Tab>
+  <Tab title="Business" icon="briefcase">
+    ERP-lite dashboards.
+
+    ```javascript
+    // Dashboard pipeline
+    mlMinasaat.createPipeline({
+      stages: ['lead', 'approval', 'close']
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Generate On-Brand Content
+
+The AI content engine produces tailored output. You input prompts aligned with your positioning.
+
+<CodeGroup tabs="Prompt,Output">
+```json
+// Sample prompt config
+{
+  "topic": "lawyer authority",
+  "tone": "professional",
+  "length": "800 words",
+  "keywords": ["trust", "consultations"]
+}
+```
+```markdown
+// Generated output example
+# Why Choose Our Firm
+
+Build trust with clear practice areas...
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Review AI outputs before publishing to maintain brand voice.
+</Callout>
+
+## Optimize for AI Visibility
+
+Implement SEO, AEO, and LLMSEO to ensure your brand gets cited in search and AI responses.
+
+```mermaid
+graph TD
+    A[Content] --> B[SEO Optimize]
+    B --> C[AEO Keywords]
+    C --> D[LLM Training]
+    D --> E[Visibility]
+```
+
+### Key Optimization Steps
+
+<Steps>
+  <Step title="SEO Setup" icon="search">
+    Add meta tags and structured data.
+  </Step>
+  <Step title="AEO Tuning" icon="trending-up">
+    Target answer-engine queries.
+  </Step>
+  <Step title="LLMSEO" icon="brain">
+    Use schema for AI citation.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced LLMSEO Config" default-open="false">
+
+Configure for API integration:
+
+````javascript
+const visibilityConfig = {
+  seo: { title: "Your Brand", description: "Expert services" },
+  aeo: { questions: ["How to book?", "What services?"] },
+  llmseo: { schema: "Organization" }
+};
+fetch('https://api.example.com/visibility', {
+  method: 'POST',
+  body: JSON.stringify(visibilityConfig)
+});
+````
+
+</Expandable>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first project.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your account.
+  </Card>
+</Columns>

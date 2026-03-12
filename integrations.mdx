@@ -1,0 +1,169 @@
+---
+title: Integrations and Automations
+description: Connect ML Minasaat to external tools and set up workflows to enhance your brand system with third-party services and automations.
+---
+
+## Overview
+
+ML Minasaat supports seamless integrations with popular third-party services to extend your brand system. You can connect scheduling tools for bookings, ERP-lite systems for workflow approvals, webhooks for real-time notifications, and analytics platforms for performance tracking. These integrations help automate processes, improve efficiency, and drive measurable outcomes without custom development.
+
+<Callout kind="tip">
+Start with your most critical workflow. Test integrations in a staging environment before going live.
+</Callout>
+
+## Available Integrations
+
+Use the grid below to explore key integration categories supported by ML Minasaat.
+
+<Columns cols={2}>
+  <Card title="Scheduling & Booking" icon="calendar" href="#scheduling">
+    Sync appointments with calendars and booking platforms to reduce no-shows and streamline client intake.
+  </Card>
+  <Card title="ERP & Workflows" icon="settings" href="#erp">
+    Connect lightweight ERP systems for approvals, pipelines, and role-based workflows.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive real-time events for notifications and custom automations.
+  </Card>
+  <Card title="SEO & Analytics" icon="bar-chart-3" href="#analytics">
+    Track performance and optimize visibility with integrated analytics tools.
+  </Card>
+</Columns>
+
+## Scheduling and Booking
+
+Integrate ML Minasaat with calendar and booking tools to manage consultations, appointments, and client scheduling directly from your brand site.
+
+<Tabs>
+  <Tab title="Google Calendar" icon="calendar">
+    <Steps>
+      <Step title="Enable API Access" icon="key">
+        Create a Google Cloud project and enable the Calendar API. Generate OAuth credentials.
+      </Step>
+      <Step title="Configure in Dashboard" icon="settings">
+        Navigate to `https://dashboard.example.com/integrations` and add your Google Calendar credentials.
+      </Step>
+      <Step title="Test Sync" icon="play">
+        Create a test event. Verify it appears in your ML Minasaat booking forms.
+      </Step>
+    </Steps>
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const { google } = require('googleapis');
+      const calendar = google.calendar({ version: 'v3', auth: oauth2Client });
+      await calendar.events.insert({
+        calendarId: 'primary',
+        resource: { summary: 'Consultation', start: { dateTime: '2024-01-01T10:00:00' } }
+      });
+      ```
+      ```python
+      from googleapiclient.discovery import build
+      service = build('calendar', 'v3', credentials=creds)
+      event = {
+        'summary': 'Consultation',
+        'start': {'dateTime': '2024-01-01T10:00:00'}
+      }
+      service.events().insert(calendarId='primary', body=event).execute()
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Calendly" icon="calendar-clock">
+    Use webhooks to sync Calendly events with ML Minasaat workflows.
+  </Tab>
+</Tabs>
+
+## ERP-lite Workflows
+
+Connect to ERP-lite systems like Airtable or Notion for managing approvals, pipelines, and business workflows.
+
+<Expandable title="Advanced ERP Setup" default-open="false">
+  Map your dashboard pipelines to external bases. Use Zapier or native webhooks for bidirectional sync.
+</Expandable>
+
+## Webhooks
+
+Set up webhooks to receive real-time notifications from ML Minasaat events, such as new bookings or form submissions.
+
+In your dashboard at `https://dashboard.example.com/webhooks`, add a new webhook URL pointing to your endpoint.
+
+<ParamField path="event" param-type="string" required="true">
+  The event type, e.g., `booking.created` or `form.submitted`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="false">
+  Bearer token for secure payloads: `Bearer YOUR_TOKEN`.
+</ParamField>
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+  ```bash
+  curl -X POST https://your-webhook-url.com/webhook \
+    -H "Content-Type: application/json" \
+    -d '{
+      "event": "booking.created",
+      "data": {
+        "id": "evt_123",
+        "client": "John Doe",
+        "time": "2024-01-01T10:00:00Z"
+      }
+    }'
+  ```
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.post('/webhook', express.raw({type: 'application/json'}), (req, res) => {
+    const event = JSON.parse(req.body);
+    console.log('Event:', event.event);
+    res.status(200).send('OK');
+  });
+  ```
+</Request>
+
+<Response tabs="200,400">
+  ```json
+  {
+    "status": "success",
+    "received": true
+  }
+  ```
+  ```json
+  {
+    "error": "Invalid signature"
+  }
+  ```
+</Response>
+
+## SEO and Analytics
+
+Link ML Minasaat with Google Analytics, Search Console, or SEO tools to monitor traffic, conversions, and visibility.
+
+### Quick Setup Steps
+
+<Steps>
+  <Step title="Add GA4 Tag" icon="code">
+    Paste your GA4 measurement ID into site settings.
+  </Step>
+  <Step title="Verify Events" icon="check-circle">
+    Track custom events like `consultation_booked`.
+  </Step>
+</Steps>
+
+## Best Practices
+
+- Secure all integrations with API keys and signatures.
+- Monitor webhook delivery rates in the dashboard.
+- Use staging environments for testing.
+
+<Callout kind="alert">
+Avoid exposing sensitive data in webhook payloads. Always validate signatures.
+</Callout>
+
+```mermaid
+graph LR
+    A[ML Minasaat Event] --> B[Webhook Trigger]
+    B --> C[External Service]
+    C --> D[Action: Notify/Sync]
+    D --> A
+```
+
+Next, explore [authentication](/authentication) for secure API access or [quickstart](/quickstart) to build your first workflow.

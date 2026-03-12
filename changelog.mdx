@@ -1,0 +1,110 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released in ML Minasaat.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+Stay updated with ML Minasaat's changelog to see sprint delivery enhancements, new AI visibility tools, bug fixes, and performance improvements.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added sprint delivery dashboard for tracking weekly progress and fixed-scope sprints.
+- Introduced AI visibility tools including LLMSEO readiness and automated SEO/AEO optimization.
+
+## Improvements
+
+- Enhanced handover process with improved templates and documentation exports.
+- Optimized content engine for faster on-brand output generation using AI review workflows.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- New practice areas pages for lawyers with ranking optimization and consultation booking.
+- Added patient scheduling system for doctors with reminders to reduce no-shows.
+
+## Bug Fixes
+
+- Fixed local SEO issues in clinic location pages.
+- Resolved workflow approval routing in business owner dashboards.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Launched core DFY system: positioning, premium websites, content engine, and AI visibility.
+- Introduced ERP-lite workflows for business owners with dashboards and pipelines.
+
+## Breaking Changes
+
+- Updated API endpoints for better compatibility; migrate using the guide below.
+
+</Update>
+
+## Upcoming Features
+
+<Columns cols={3}>
+  <Card title="Advanced Workflows" icon="settings">
+    Role-based approvals and custom pipelines for complex business operations.
+  </Card>
+  <Card title="AI Content Scaling" icon="zap">
+    Automated multi-channel content distribution with performance analytics.
+  </Card>
+  <Card title="Integrated Analytics" icon="bar-chart">
+    Real-time demand tracking and conversion metrics across sprints.
+  </Card>
+</Columns>
+
+## How to Upgrade
+
+Follow these steps to apply the latest updates to your ML Minasaat instance.
+
+<Steps>
+  <Step title="Check Current Version" icon="check">
+    Run the version check command in your dashboard.
+
+````bash
+ml-minasaat version --check
+````
+
+  </Step>
+  <Step title="Backup Configuration" icon="database">
+    Export your current setup.
+
+````bash
+ml-minasaat config export --backup > config-backup.json
+````
+
+  </Step>
+  <Step title="Apply Update" icon="download">
+    Pull the latest release.
+
+<CodeGroup tabs="npm,yarn">
+````bash
+npm install ml-minasaat@latest
+````
+````bash
+yarn add ml-minasaat@latest
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Verify Installation" icon="shield">
+    Test core features like sprint tracking and AI visibility.
+
+````bash
+ml-minasaat test --sprint --ai-visibility
+````
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+After upgrading, review the [release notes](https://docs.example.com/changelog#recent-updates) for migration details. Contact support for assistance with breaking changes.
+</Callout>

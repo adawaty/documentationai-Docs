@@ -1,0 +1,119 @@
+---
+title: Getting Started with ML Minasaat
+description: Set up your account and complete the initial onboarding to launch your first project in under 10 minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A valid email address for account verification
+- Business details ready (e.g., positioning statement, target audience)
+- Access to a modern web browser (Chrome, Firefox, Safari)
+</Callout>
+
+ML Minasaat streamlines your DFY brand building process. Follow these steps to create your account, complete onboarding, start your first sprint, and access the dashboard.
+
+## Create and Verify Your Account
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com` and click **Sign Up**.
+
+    Fill in your email, create a password, and select your profession (Lawyer, Doctor, or Business Owner).
+
+    ```bash
+    # Example curl for API signup (optional for advanced users)
+    curl -X POST https://api.example.com/v1/auth/signup \
+      -H "Content-Type: application/json" \
+      -d '{"email": "your@email.com", "password": "securepass123"}'
+    ```
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from ML Minasaat.
+
+    Click the verification link. If not received, check spam or resend from the signup page.
+  </Step>
+</Steps>
+
+## Complete Onboarding Questionnaire
+
+<Tabs>
+  <Tab title="Positioning" icon="target">
+    Answer questions about your brand story, target audience, and key services.
+
+    <Expandable title="Sample Questions" default-open="true">
+      - What problem do you solve?
+      - Who is your ideal client?
+      - What makes you different?
+    </Expandable>
+  </Tab>
+
+  <Tab title="Scope Selection" icon="settings">
+    Choose your sprint scope: Premium website, Content engine, or AI visibility.
+
+    Select fixed-scope options to match your timeline (2-4 weeks).
+  </Tab>
+</Tabs>
+
+## Initiate Your First Sprint
+
+<Steps>
+  <Step title="Select Sprint" icon="rocket">
+    From the dashboard, click **New Sprint**.
+
+    Pick a fixed-scope package based on your onboarding responses.
+  </Step>
+
+  <Step title="Review and Launch" icon="play-circle">
+    Confirm details and click **Launch Sprint**.
+
+    You'll receive weekly progress updates via email and dashboard.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Track your sprint progress in real-time. Fixed scopes ensure delivery without surprises.
+</Callout>
+
+## Access the Dashboard
+
+Navigate to `https://dashboard.example.com` and log in. View project overview, sprint status, and handover docs.
+
+```javascript
+// Example: Fetch dashboard data via API
+const response = await fetch('https://api.example.com/v1/dashboard', {
+  headers: { Authorization: `Bearer YOUR_TOKEN` }
+});
+const data = await response.json();
+console.log(data.projects);
+```
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Explore Features" icon="zap" href="/docs/features">
+    Dive into positioning, websites, and AI visibility tools.
+  </Card>
+
+  <Card title="View Sprint Timeline" icon="calendar" href="/docs/sprints">
+    Understand weekly deliverables and handover process.
+  </Card>
+
+  <Card title="Contact Support" icon="help-circle" href="/docs/help-center">
+    Get help with onboarding or sprint setup.
+  </Card>
+</Columns>
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[Verify Email]
+    B --> C[Onboarding]
+    C --> D[Launch Sprint]
+    D --> E[Dashboard Access]
+```
+
+<Callout kind="success">
+Congratulations! You're ready to build your brand with ML Minasaat. Launch in 2-4 weeks.
+</Callout>
